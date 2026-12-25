@@ -113,7 +113,7 @@ private fun ScanPairing(busy: Boolean, setBusy: (Boolean) -> Unit, onBack: () ->
         setBusy(true)
         message = null
         try {
-            launcher.launch(ScanOptions().setDesiredBarcodeFormats(ScanOptions.QR_CODE).setPrompt("Scan Muse Pair QR").setBeepEnabled(false).setOrientationLocked(false))
+            launcher.launch(ScanOptions().setDesiredBarcodeFormats(ScanOptions.QR_CODE).setPrompt("扫描电脑二维码").setBeepEnabled(false).setOrientationLocked(true))
         } catch (_: Exception) {
             message = failure
             setBusy(false)
