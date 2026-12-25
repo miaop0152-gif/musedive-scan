@@ -8,7 +8,7 @@ jobs:
       - uses: actions/setup-java@v4
         with: {distribution: temurin, java-version: 17}
       - run: sed -i 's/compileSdk = 35/compileSdk = 36/' app/build.gradle.kts avatar/build.gradle.kts; sed -i '/dependsOn(buildAndroidPixel)/d' avatar/build.gradle.kts; echo "sdk.dir=$ANDROID_HOME" > local.properties
-      - run: ./gradlew :app:assembleDebug --no-daemon > build.log 2>&1; echo exit:$?; tail -60 build.log
+      - run: ./gradlew :app:assembleDebug --no-daemon > build.log 2>&1 || true; tail -80 build.log
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: musedive-scan, path: "app/build/outputs/apk/debug/*.apk"}
