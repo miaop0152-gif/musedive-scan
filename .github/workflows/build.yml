@@ -1,0 +1,13 @@
+name: build
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: 17}
+      - run: sed -i 's/compileSdk = 35/compileSdk = 36/' app/build.gradle.kts avatar/build.gradle.kts; sed -i '/dependsOn(buildAndroidPixel)/d' avatar/build.gradle.kts; echo "sdk.dir=$ANDROID_HOME" > local.properties
+      - run: gradle :app:assembleDebug --no-daemon
+      - uses: actions/upload-artifact@v4
+        with: {name: musedive-scan, path: app/build/outputs/apk/debug/*.apk}
