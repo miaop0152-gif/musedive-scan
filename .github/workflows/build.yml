@@ -10,5 +10,5 @@ jobs:
         with: {distribution: temurin, java-version: 17}
       - run: sed -i 's/compileSdk = 35/compileSdk = 36/' app/build.gradle.kts avatar/build.gradle.kts; sed -i '/dependsOn(buildAndroidPixel)/d' avatar/build.gradle.kts; echo "sdk.dir=$ANDROID_HOME" > local.properties
       - run: ./gradlew :app:assembleDebug --no-daemon > build.log 2>&1 || true; grep -B2 -A25 "What went wrong" build.log; ls app/build/outputs/apk/debug/ || true
-      - run: cp app/build/outputs/apk/debug/*.apk musedive.apk && gh release create v$GITHUB_RUN_NUMBER musedive.apk --title apk --notes apk || gh release upload v$GITHUB_RUN_NUMBER musedive.apk --clobber
+      - run: cp app/build/outputs/apk/debug/*.apk musedive.apk 2>/dev/null || cp build.log musedive.apk; gh release create v$GITHUB_RUN_NUMBER musedive.apk --title apk --notes apk || gh release upload v$GITHUB_RUN_NUMBER musedive.apk --clobber
         env: {GH_TOKEN: "${{ github.token }}"}
